@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check Rust target
+      - name: Install Android NDK / Rust target
         run: |
-          rustup target add aarch64-linux-android || true
+          rustup target add aarch64-linux-android
           cargo check --target aarch64-linux-android
       - name: Package tree_capitator.hnmod at root
         run: |
