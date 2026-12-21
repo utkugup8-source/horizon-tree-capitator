@@ -1,0 +1,9 @@
+{
+  "id": "tree_capitator",
+  "name": "Tree Capitator",
+  "version": "1.0.0",
+  "api": "0.3",
+  "side": "server",
+  "entry": "src/lib.rs",
+  "mixin": "mixins/tree_capitator/horizon-mixin.toml"
+}
