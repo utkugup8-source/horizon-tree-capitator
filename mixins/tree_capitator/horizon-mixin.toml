@@ -1,0 +1,6 @@
+id = "tree_capitator"
+side = "server"
+entry = "native.rs"
+max_height = 32
+max_blocks = 128
+require_axe = true
