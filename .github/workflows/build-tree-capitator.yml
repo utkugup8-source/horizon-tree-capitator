@@ -1,0 +1,29 @@
+name: Build Tree Capitator .hnmod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  pack-hnmod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Rust target
+        run: |
+          rustup target add aarch64-linux-android || true
+          cargo check --target aarch64-linux-android
+      - name: Package tree_capitator.hnmod at root
+        run: |
+          set -eu
+          sudo apt-get update -y && sudo apt-get install -y zip
+          rm -rf stage && mkdir -p stage
+          cp horizon-native.json horizon-compiled.json Cargo.toml stage/
+          cp -r mixins src stage/
+          (cd stage && zip -r ../tree_capitator.hnmod .)
+          unzip -l tree_capitator.hnmod
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tree-capitator-hnmod
+          path: tree_capitator.hnmod
