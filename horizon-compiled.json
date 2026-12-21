@@ -1,0 +1,6 @@
+{
+  "id": "tree_capitator",
+  "version": "1.0.0",
+  "target": "aarch64-linux-android",
+  "artifact": "tree_capitator.hnmod"
+}
